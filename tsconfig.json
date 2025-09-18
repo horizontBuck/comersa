@@ -5,6 +5,7 @@
   "compilerOptions": {
     "strict": true,
     "baseUrl": "./",
+    "types": ["google.maps"],
     "paths": {
       "@app/*": ["src/app/*"],
       "@shared/*": ["src/app/shared/*"]

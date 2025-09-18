@@ -16,8 +16,7 @@ export class Register {
   private fb = inject(FormBuilder);
   private auth = inject(AuthPocketbaseService);
   private router = inject(Router);
-  private email = inject(EmailService); // <---
-
+  private email = inject(EmailService); 
   loading = signal(false);
   submitted = signal(false);
   errorMsg = signal<string | null>(null);

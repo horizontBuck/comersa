@@ -1,0 +1,17 @@
+
+.chip-toggle {
+    margin-top: 4px;
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .chip-toggle.off {
+    color: #ff9800;
+    border-color: #ff9800;
+  }
+  

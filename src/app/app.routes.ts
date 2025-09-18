@@ -1,13 +1,23 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from '@app/pages/home/home';
+import { MapsComponent } from './pages/maps/maps.component';
 
 export const routes: Routes = [
-  {
+  /* {
     path: '',
     component: HomeComponent,
-    title: 'Don Reparador | Reparaciones y servicios a domicilio',
+    title: 'Comersa',
     data: {
       description: 'Solicita reparaciones a domicilio: plomería, electricidad, pintura y más.',
+      canonical: '/',
+    },
+  }, */
+  {
+    path: '',
+    component: MapsComponent,
+    title: 'Comersa',
+    data: {
+      description: 'comersa',
       canonical: '/',
     },
   },
@@ -15,9 +25,17 @@ export const routes: Routes = [
     path: 'register',
     loadComponent: () =>
       import('./pages/register/register').then(c => c.Register),
-    title: 'Register | Don Reparador',
+    title: 'Register | Comersa',
     data: { description: 'Register to get started.' },
   },
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./pages/login/login.component').then(c => c.LoginComponent),
+    title: 'Login | Comersa',
+    data: { description: 'Login to get started.' },
+  },
+  
 
   // listado de servicios
   {

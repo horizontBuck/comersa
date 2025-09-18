@@ -15,10 +15,10 @@
             <span>Cliente</span>
           </button>
           <button type="button"
-                  [class.active]="isType('proveedor')"
-                  (click)="setType('proveedor')">
+                  [class.active]="isType('repartidor')"
+                  (click)="setType('repartidor')">
             <i class="iconsax" data-icon="briefcase"></i>
-            <span>Proveedor</span>
+            <span>repartidor</span>
           </button>
         </div>
         <div class="invalid" *ngIf="submitted() && f.type.errors">

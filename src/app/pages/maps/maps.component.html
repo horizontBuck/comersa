@@ -1,0 +1,5 @@
+<app-map></app-map>
+<button class="track-toggle" (click)="toggleTracking()"
+        [class.off]="!trackingActive()">
+  {{ trackingActive() ? 'Envío: Activo' : 'Envío: Inactivo' }}
+</button>

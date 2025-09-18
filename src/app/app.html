@@ -5,29 +5,36 @@
 <!-- loader end -->
 
 <!-- header start -->
-<header class="header" *ngIf="!hideHeader" >
-  <div class="custom-container">
+<header class="header" *ngIf="!hideHeader">
+      <div class="custom-container">
       <div class="head-content">
           <a href="home.html#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas">
               <i class="iconsax" data-icon="text-align-left"></i>
           </a>
-          <a href="location.html" class="header-location">
+          <a  class="header-location">
               <div class="location-icon">
                   <img class="img-fluid location" src="assets/images/svg/location.svg" alt="location">
               </div>
               <div class="location-content">
                   <div class="d-flex align-items-center gap-1">
-                      <h6>Localización actual</h6>
+                      <h6>Ubicación actual</h6>
                       <i class="iconsax d-arrow" data-icon="chevron-down"></i>
                   </div>
-                  <h5 id="user-location">Cargando...</h5>
-              </div>
+                  <h5 id="user-location">{{ locationText }}</h5>
+                  <button type="button"
+                  class="chip-toggle"
+                  [class.off]="!trackerActive"
+                  (click)="toggleGeo()">
+            {{ trackerActive ? 'Envío: Activo' : 'Envío: Inactivo' }}
+          </button>
+            
+                </div>
           </a>
           <div class="d-flex align-items-center gap-2">
-              <a href="search.html">
+              <a >
                   <i class="iconsax icon-btn" data-icon="search-normal-2"></i>
               </a>
-              <a href="notification.html">
+              <a >
                   <i class="iconsax icon-btn notification-icon" data-icon="bell-2"></i>
               </a>
           </div>
@@ -42,15 +49,15 @@
 <!-- panel-space end -->
 
 <!-- bottom navbar start -->
-<div class="navbar-menu" [hidden]="hideHeader">
+<div class="navbar-menu" *ngIf="!hideHeader">
   <ul>
       <li class="active">
           <a href="home.html">
               <div class="icon">
                   <img class="unactive" src="assets/images/svg/home.svg" alt="home">
-                  <img class="active" src="assets/images/svg/home-fill.svg" alt="home">
+                  <img class="active" src="././assets/images/svg/home-fill.svg" alt="home">
               </div>
-              <h5 class="active">Home</h5>
+              <h5 class="active">Inicio</h5>
           </a>
       </li>
 
@@ -60,7 +67,7 @@
                   <img class="unactive" src="assets/images/svg/booking.svg" alt="booking">
                   <img class="active" src="assets/images/svg/booking-fill.svg" alt="booking">
               </div>
-              <h5>Booking</h5>
+              <h5>Ordenes</h5>
           </a>
       </li>
 
@@ -78,7 +85,7 @@
                   <img class="unactive" src="assets/images/svg/offer.svg" alt="offer">
                   <img class="active" src="assets/images/svg/offer-fill.svg" alt="offer">
               </div>
-              <h5>Offer</h5>
+              <h5>Rutas</h5>
           </a>
       </li>
 
@@ -88,7 +95,7 @@
                   <img class="unactive" src="assets/images/svg/profile.svg" alt="profile">
                   <img class="active" src="assets/images/svg/profile-fill.svg" alt="profile">
               </div>
-              <h5>Profile</h5>
+              <h5>Perfil</h5>
           </a>
       </li>
   </ul>
@@ -118,7 +125,7 @@
 
 
       <ul class="profile-list">
-          <li>
+          <!-- <li>
               <a href="index.html" class="setting-box">
                   <div class="setting-icon">
                       <i class="iconsax main-icon" data-icon="user-2"> </i>
@@ -204,15 +211,25 @@
                       </div>
                   </div>
               </div>
-          </li>
-      </ul>
-
-      <div class="bottom-sidebar">
-          <a href="login.html" class="pages">
-              <i class="iconsax sidebar-icon" data-icon="logout-2"> </i>
-              <h3>Logout</h3>
-          </a>
-      </div>
+          </li> -->
+      
+        </ul>
+      <!-- dentro del .offcanvas-body -->
+<div class="bottom-sidebar">
+    <a (click)="toggleGeo()" class="pages" role="button" tabindex="0">
+      <i class="iconsax sidebar-icon" data-icon="gps"></i>
+      <h3>Ubicación: {{ trackerActive ? 'Activa' : 'Inactiva' }}</h3>
+    </a>
+  </div>
+  
+  <div class="bottom-sidebar">
+    <a (click)="onLogout()" class="pages" role="button" tabindex="0">
+      <i class="iconsax sidebar-icon" data-icon="logout-2"></i>
+      <h3>Cerrar sesión</h3>
+    </a>
+  </div>
+  
+      
   </div>
 </div>
 <!-- sidebar end -->
